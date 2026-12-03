@@ -445,7 +445,23 @@ export const routes: Routes = [
       },
     ],
   },
-  // ---------- Public ----------
+  {
+    path: 'admin/all-applications',
+    canActivate: [roleGuard(['Recruiter', 'Admin'])],
+    loadComponent: () =>
+      import('./features/admin/application-list/application-list.component').then(
+        (m) => m.ApplicationListComponent,
+      ),
+  },
+  {
+    path: 'admin/activity',
+    canActivate: [roleGuard(['Admin'])],
+    loadComponent: () =>
+      import('./features/activity/all-activity.component').then(
+        (m) => m.AllActivityComponent,
+      ),
+  },
+  // --------- Public ----------
   {
     path: 'register',
     canActivate: [guestGuard],
